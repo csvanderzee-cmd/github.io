@@ -37,3 +37,8 @@
 .mc-table code{color:#86E08B;font-size:.85em;}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 @media print{#psd-nav,#psd-nav-drawer,.draft-bar,.mc-tabs{display:none!important;}}
+
+.mc-games{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem .5rem;}
+.mc-games li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:.4rem;padding:.15rem .55rem;white-space:nowrap;}
+.mc-games b{color:#86E08B;}
+.mc-table tr.mc-off th,.mc-table tr.mc-off td{color:#949cab;font-style:italic;background:rgba(255,255,255,.02);}
