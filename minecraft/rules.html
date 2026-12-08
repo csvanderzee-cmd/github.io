@@ -43,6 +43,8 @@
         <p class="mc-kicker">Minecraft Capture the Flag</p>
         <h1 class="font-display font-black uppercase italic text-4xl md:text-6xl leading-[0.9] text-white">Rules</h1>
         <p class="mt-3 text-gray-400 max-w-2xl">Match settings, scoring, the season format and the finals.</p>
+        <button type="button" id="print-rules" class="mc-print-btn print-actions">&#128424;&#xFE0E; Print rules</button>
+        <p class="print-only">PSD Esports &middot; Minecraft Capture the Flag rules &middot; printed <span id="print-date"></span> &middot; psdesports.com/minecraft/rules.html</p>
     </div>
     <nav class="max-w-6xl mx-auto px-4 pb-4" aria-label="Minecraft Capture the Flag pages">
         <div class="mc-tabs"><a href="/minecraft/index.html" class="mc-tab">Overview</a><a href="/minecraft/rules.html" class="mc-tab active" aria-current="page">Rules</a><a href="/minecraft/how-to-play.html" class="mc-tab">How to Play</a><a href="/minecraft/schedule.html" class="mc-tab">Schedule</a><a href="/minecraft/standings.html" class="mc-tab">Standings</a><a href="/minecraft/live-events.html" class="mc-tab">Live Events</a></div>
@@ -67,13 +69,13 @@
 <section class="mc-card "><h2>3. Winning a match</h2><ul class="mc-list">
   <li>The team with the higher <b>Score</b> when the timer reaches zero wins.</li>
   <li><b>Regular season:</b> if the Score is tied, the match is recorded as a <b>tie</b>. There is no overtime.</li>
-  <li><b>Finals:</b> a tied match goes to <b>sudden death</b>. The first team to capture a flag wins. Horns do not count in sudden death.</li>
+  <li><b>Finals:</b> a tied match goes to <b>sudden death</b>. The first team to capture a flag wins.</li>
 </ul></section>
 
 <section class="mc-card "><h2>4. Results</h2><ul class="mc-list">
   <li>When the timer reaches zero, the host takes a screenshot of the <b>Score</b> board before anyone leaves the world.</li>
-  <li>The league records each team's Score (flags and horns, 1 point each) for every match. The game reports nothing else, such as player stats.</li>
-  <li>The screenshot is the official result. Both coaches confirm the numbers before the result is entered.</li>
+  <li>The league records each team's Score (flags and horns, 1 point each) for every match.</li>
+  <li>The screenshot is the official result. <b>Both coaches submit the result</b> to the league, with the screenshot.</li>
   <li><b>Send results the same day.</b> Next week's pairings can't be made until every result in the division is in, so one late result holds up every team.</li>
   <li>Disputes go to the league administrator with the screenshot, the same day.</li>
 </ul></section>
@@ -84,7 +86,7 @@
   <li>The season is played as a <b>Swiss</b> format. Matchups are not set in advance: each week, teams are paired against teams with the <b>same or a similar record</b>. Week 1 pairings are random.</li>
   <li>Teams do not play the same opponent twice unless no other pairing is possible.</li>
   <li><b>Teams from the same school can be paired</b> against each other.</li>
-  <li><b>Pairings are posted as soon as every result for the week is in.</b></li>
+  <li><b>The current week&rsquo;s pairings are posted on the <a href="/minecraft/schedule.html">Schedule</a> as soon as every result for the week is in.</b></li>
   <li><b>Host:</b> assigned at random each week. The <b>first team listed</b> in a pairing hosts the world.</li>
   <li><b>Byes:</b> with an odd number of teams, one team sits out each week. A bye counts as a <b>win</b>. It goes to a team with one of the lowest records that has not had a bye yet; no team gets more than one bye unless no other team can take it.</li>
   <li><b>Teams joining late</b> are welcome. A late team starts at 0&ndash;0 and is paired from the week it joins. Weeks before it joined are not counted as losses or forfeits.</li>
@@ -116,27 +118,19 @@
 <p class="text-sm mt-2">The bracket is fixed: it is not reseeded after the quarterfinals. A tied finals match goes to sudden death (see 3).</p>
 </section>
 
-<section class="mc-card "><h2>8. The map: what to know</h2><ul class="mc-list">
-  <li><b>No front door.</b> Each team gets doors and levers in a chest and decides where to build them, or not to build them at all.</li>
-  <li><b>No building inside either base.</b> The whole castle is protected, not just the flag.</li>
-  <li><b>Food matters.</b> Hunger drains quickly. Protect your food; raiding the other team's is fair play.</li>
-  <li><b>Pillager Outpost.</b> A neutral objective; clearing it gives a loot chest with items that trade for emeralds.</li>
-  <li><b>Archer turrets</b> and crafting better weapons as you explore are part of the game.</li>
-</ul></section>
-
-<section class="mc-card "><h2>9. Rosters and teams</h2><ul class="mc-list">
+<section class="mc-card "><h2>8. Rosters and teams</h2><ul class="mc-list">
   <li>Schools may enter more than one team.</li>
   <li><b>Coaches may move players between their school's teams from week to week</b>, and use subs on any of the school's teams.</li>
   <li><b>A player plays for only one team each week.</b></li>
   <li><b>Finals:</b> rosters can be adjusted up until finals day. The players who play for a team on May 22 are that team's finals roster, and each player plays for only one team that day.</li>
 </ul></section>
 
-<section class="mc-card "><h2>10. Forfeits and rescheduling</h2><ul class="mc-list">
+<section class="mc-card "><h2>9. Forfeits and rescheduling</h2><ul class="mc-list">
   <li>A team that does not show within <b>15 minutes</b> of the start time forfeits.</li>
   <li><b>Rescheduling:</b> a match may be moved only within the same week, with both coaches agreeing and the league told beforehand. A match not played that week is a forfeit.</li>
 </ul></section>
 
-<section class="mc-card "><h2>11. Conduct</h2><ul class="mc-list">
+<section class="mc-card "><h2>10. Conduct</h2><ul class="mc-list">
   <li>Players do not sign in to personal accounts; they use their school's Minecraft Education account.</li>
   <li>No exploiting bugs, no outside programs, no griefing outside the rules of the map.</li>
   <li>Respect the other team in chat and out loud. Humble in victory, gracious in defeat.</li>
@@ -145,5 +139,10 @@
 </main>
 
 <footer class="text-center text-xs text-gray-500 pb-10">PSD Esports · Minecraft Education Capture the Flag</footer>
+<script>
+document.getElementById('print-rules').addEventListener('click', () => window.print());
+// Stamped at load, so a printed copy carries the date it was taken.
+document.getElementById('print-date').textContent = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+</script>
 </body>
 </html>

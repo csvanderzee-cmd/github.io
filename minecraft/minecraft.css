@@ -42,3 +42,23 @@
 .mc-games li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:.4rem;padding:.15rem .55rem;white-space:nowrap;}
 .mc-games b{color:#86E08B;}
 .mc-table tr.mc-off th,.mc-table tr.mc-off td{color:#949cab;font-style:italic;background:rgba(255,255,255,.02);}
+
+/* Print button (screen) and black-on-white printing for every Minecraft page. */
+.mc-print-btn{margin-top:1rem;display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.2rem;border-radius:.75rem;border:0;cursor:pointer;
+  background:#86E08B;color:#0B0E14;font-family:'Rajdhani',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;}
+.mc-print-btn:hover{background:#fff;}
+.mc-print-btn:focus-visible{outline:3px solid #FFD166;outline-offset:2px;}
+.print-only{display:none;}
+@media print{
+  @page{margin:.6in;}
+  *,*::before,*::after{background:transparent!important;color:#111!important;box-shadow:none!important;text-shadow:none!important;}
+  html,body{background:#fff!important;font-size:10.5pt;}
+  .print-actions,footer{display:none!important;}
+  .print-only{display:block!important;font-size:8.5pt;color:#555!important;margin-top:.3rem;}
+  .mc-hero{border:0!important;}
+  .mc-hero > div{padding-top:0!important;padding-bottom:.4rem!important;}
+  .mc-card{border:1px solid #bbb!important;break-inside:avoid;page-break-inside:avoid;padding:.6rem .8rem;margin-top:.5rem;}
+  .mc-card a{text-decoration:none;}
+  .mc-games li{border-color:#999!important;}
+  .tbd{border-color:#666!important;}
+}
