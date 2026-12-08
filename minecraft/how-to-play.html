@@ -115,7 +115,8 @@
   <li>Import the league's world file (.mcworld). Coaches receive it by email before the season.</li>
   <li>Start hosting and share the join code with both teams.</li>
   <li>Set the team size to <b>5</b> (<code>/function 5team</code>) <b>before</b> starting. Leave the match at its full <b>20 minutes</b>.</li>
-  <li>At zero: screenshot the Score board (see <a href="/minecraft/rules.html">Rules 4</a>).</li>
+  <li><b>No pausing</b> during league matches. If the world crashes, restart from 0&ndash;0 (see <a href="/minecraft/rules.html">Rules 1</a>).</li>
+  <li>At zero: each coach screenshots the Score board (see <a href="/minecraft/rules.html">Rules 4</a>).</li>
 </ul></section>
 
 <section class="mc-card "><h2>Host commands</h2><div class="overflow-x-auto"><table class="mc-table">
@@ -123,9 +124,7 @@
   <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
   <tbody>
     <tr><td><code>/function start</code></td><td>Starts the match</td></tr>
-    <tr><td><code>/function pause</code></td><td>Pauses the match</td></tr>
-    <tr><td><code>/function resume</code></td><td>Continues after a pause</td></tr>
-    <tr><td><code>/tag @s add spectator</code></td><td>Host switches to spectator mode</td></tr>
+        <tr><td><code>/tag @s add spectator</code></td><td>Host switches to spectator mode. Only the host; no one else spectates in the world</td></tr>
     <tr><td><code>/tag @s remove spectator</code></td><td>Leaves spectator mode</td></tr>
     <tr><td><code>/function 3team</code> &hellip; <code>/function 10team</code></td><td>Team size, 3 to 10 a side. League matches use <code>5team</code>, before the match starts</td></tr>
     <tr><td><code>/function 15min</code>, <code>10min</code>&hellip;</td><td>Shortens the match. League matches use the full 20 minutes, so these are not needed</td></tr>
@@ -135,10 +134,10 @@
 <section class="mc-card "><h2>Match day, step by step</h2><ol class="mc-steps">
   <li><b>15 minutes before:</b> host opens the world, sets 5v5, shares the join code.</li>
   <li><b>Players join</b> and pick their team at the team manager.</li>
-  <li><b>Both coaches confirm</b> rosters and settings in chat.</li>
+  <li><b>Both coaches confirm</b> rosters and settings, and sort out any technical issues. There is no pausing once the match starts.</li>
   <li><b>Host starts</b> the match with <code>/function start</code>.</li>
-  <li><b>At zero:</b> host screenshots the Score board.</li>
-  <li><b>Both coaches submit the result</b> to the league the same day, with the screenshot.</li>
+  <li><b>At zero:</b> each coach screenshots the Score board.</li>
+  <li><b>Both coaches submit the result</b> to the league the same day, each with their screenshot.</li>
 </ol></section>
 
 <section class="mc-card "><h2>Schools outside the district</h2><p id="outside-schools">Minecraft Education join codes only work inside one school organization. So every player is in the same one, PSD provides district email accounts to players at schools outside the district. Coaches will get the accounts before week 1; have players sign in and test joining a world before the first match.</p></section>
