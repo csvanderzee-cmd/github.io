@@ -100,10 +100,8 @@
   .champ-card.pl .school-name{color:var(--blue-t);}
   .champ-card.jrpl .school-name{color:var(--red-t);}
 
-  /* crown + label */
+  /* card footer (upcoming finals date) */
   .card-footer{display:flex;align-items:center;gap:.5rem;padding:.65rem 1.4rem;background:rgba(0,0,0,.3);border-top:1px solid var(--bdr);}
-  .crown-icon{font-size:.9rem;animation:cglow 1.8s ease-in-out infinite alternate;}
-  @keyframes cglow{from{filter:drop-shadow(0 0 3px var(--gold))}to{filter:drop-shadow(0 0 10px var(--gold))}}
   .card-footer-lbl{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
 
   /* ── DOMINANT CHAMPION card (won all titles in a season) ── */
@@ -121,7 +119,7 @@
   .ru-medal{font-size:1rem;line-height:1;}
   .ru-lbl{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.6875rem;letter-spacing:.18em;text-transform:uppercase;color:#c0c7d2;white-space:nowrap;}
   .ru-logo{width:24px;height:24px;border-radius:6px;object-fit:contain;background:rgba(255,255,255,.06);padding:2px;margin-left:auto;flex-shrink:0;}
-  .ru-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;color:#e5e7eb;line-height:1.1;text-align:right;white-space:nowrap;}
+  .ru-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;color:#e5e7eb;line-height:1.1;text-align:right;white-space:normal;min-width:0;}
 
   /* ── TROPHY CASE ── */
   .trophy-case{margin-bottom:3.5rem;}
@@ -146,14 +144,6 @@
     .tc-count{gap:.45rem;font-size:.66rem;}
     .tc-count b{font-size:.85rem;}
   }
-
-  /* ── STREAK / RIVALRY BADGES ── */
-  .card-badges{display:flex;flex-wrap:wrap;gap:.35rem;margin:-.25rem 0 .75rem;}
-  .feat{display:inline-flex;align-items:center;gap:.3rem;padding:3px 10px;border-radius:9999px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid;cursor:default;}
-  .feat.streak{background:rgba(255,215,0,.1);color:var(--yellow-t);border-color:rgba(255,215,0,.35);}
-  .feat.dynasty{background:linear-gradient(90deg,rgba(255,215,0,.22),rgba(255,215,0,.08));color:var(--gold);border-color:rgba(255,215,0,.55);}
-  .feat.revenge{background:rgba(239,68,68,.12);color:#fca5a5;border-color:rgba(239,68,68,.4);}
-  .feat.rematch{background:rgba(167,139,250,.12);color:#c4b5fd;border-color:rgba(167,139,250,.38);}
 
   /* ── UPCOMING (title not yet decided) ── */
   .champ-card.upcoming{border-style:dashed;border-color:rgba(255,255,255,.16);box-shadow:none;}
@@ -242,7 +232,6 @@
               </div>
               <div class="runner-up"><span class="ru-medal" aria-hidden="true">🥈</span><span class="ru-lbl">Runner-up</span><img src="/logos/schools/chaparral.png" alt="" class="ru-logo" onerror="this.remove()"><span class="ru-name">Chaparral</span></div>
             </div>
-            <div class="card-footer"><span class="crown-icon">👑</span><span class="card-footer-lbl">Champions</span></div>
           </div>
           <div class="champ-card pl">
             <div class="card-inner">
@@ -257,7 +246,6 @@
               </div>
               <div class="runner-up"><span class="ru-medal" aria-hidden="true">🥈</span><span class="ru-lbl">Runner-up</span><img src="/logos/schools/cactus.png" alt="" class="ru-logo" onerror="this.remove()"><span class="ru-name">Cactus</span></div>
             </div>
-            <div class="card-footer"><span class="crown-icon">👑</span><span class="card-footer-lbl">Champions</span></div>
           </div>
           <div class="champ-card upcoming">
             <div class="card-inner">
@@ -296,7 +284,6 @@
               </div>
               <div class="runner-up"><span class="ru-medal" aria-hidden="true">🥈</span><span class="ru-lbl">Runner-up</span><img src="/logos/schools/innovations.png" alt="" class="ru-logo" onerror="this.remove()"><span class="ru-name">Innovations</span></div>
             </div>
-            <div class="card-footer"><span class="crown-icon">👑</span><span class="card-footer-lbl">Champions</span></div>
           </div>
           <div class="champ-card pl">
             <div class="card-inner">
@@ -311,7 +298,6 @@
               </div>
               <div class="runner-up"><span class="ru-medal" aria-hidden="true">🥈</span><span class="ru-lbl">Runner-up</span><img src="/logos/schools/dgm.png" alt="" class="ru-logo" onerror="this.remove()"><span class="ru-name">David G. Millen</span></div>
             </div>
-            <div class="card-footer"><span class="crown-icon">👑</span><span class="card-footer-lbl">Champions</span></div>
           </div>
         </div>
       </div>
@@ -338,7 +324,6 @@
               </div>
               <div class="runner-up"><span class="ru-medal" aria-hidden="true">🥈</span><span class="ru-lbl">Runner-up</span><img src="/logos/schools/manzanita.png" alt="" class="ru-logo" onerror="this.remove()"><span class="ru-name">Manzanita</span></div>
             </div>
-            <div class="card-footer"><span class="crown-icon">👑</span><span class="card-footer-lbl">Champions</span></div>
           </div>
           <div class="champ-card jrpl">
             <div class="card-inner">
@@ -353,7 +338,6 @@
               </div>
               <div class="runner-up"><span class="ru-medal" aria-hidden="true">🥈</span><span class="ru-lbl">Runner-up</span><img src="/logos/schools/innovations.png" alt="" class="ru-logo" onerror="this.remove()"><span class="ru-name">Innovations</span></div>
             </div>
-            <div class="card-footer"><span class="crown-icon">👑</span><span class="card-footer-lbl">Champions</span></div>
           </div>
           <div class="champ-card pl dominant">
             <div class="card-inner">
@@ -369,7 +353,6 @@
               </div>
               <div class="runner-up"><span class="ru-medal" aria-hidden="true">🥈</span><span class="ru-lbl">Runner-up ×2</span><img src="/logos/schools/shadow-hills.png" alt="" class="ru-logo" onerror="this.remove()"><span class="ru-name">Shadow Hills</span></div>
             </div>
-            <div class="card-footer"><span class="crown-icon">👑</span><span class="card-footer-lbl">Dual Champions</span></div>
           </div>
         </div>
       </div>
@@ -396,7 +379,6 @@
               </div>
               <div class="runner-up"><span class="ru-medal" aria-hidden="true">🥈</span><span class="ru-lbl">Runner-up</span><img src="/logos/schools/shadow-hills.png" alt="" class="ru-logo" onerror="this.remove()"><span class="ru-name">Shadow Hills</span></div>
             </div>
-            <div class="card-footer"><span class="crown-icon">👑</span><span class="card-footer-lbl">Champions</span></div>
           </div>
         </div>
       </div>
@@ -407,7 +389,7 @@
 </main><!-- /.page -->
 
 <script>
-/* Trophy case and streak/rivalry badges, both read from the cards above, so
+/* Trophy case, read from the cards above, so
    adding a season's cards is the only edit a new result needs.
    An "event" is league + game (Jr. Promise Rocket League, Promise Smash...).
    A card with two game tags (a sweep) counts as two events. */
@@ -465,43 +447,6 @@
     document.getElementById('trophy-case').hidden = false;
   }
 
-  /* ---- badges ---- */
-  var lastWinner = {}, streak = {}, meetings = {};
-  var badges = new Map();   // card -> [{cls, text, title}]
-  function add(card, b) {
-    var arr = badges.get(card) || [];
-    if (!arr.some(function (x) { return x.text === b.text; })) arr.push(b);
-    badges.set(card, arr);
-  }
-  results.forEach(function (x) {
-    // Streak: won this event the last time it was played too.
-    streak[x.event] = lastWinner[x.event] === x.w ? streak[x.event] + 1 : 1;
-    lastWinner[x.event] = x.w;
-    var n = streak[x.event];
-    if (n === 2) add(x.card, { cls: 'streak', text: '🔥 Back-to-back', title: x.w + ' won the ' + x.eventName + ' title two seasons running' });
-    if (n === 3) add(x.card, { cls: 'dynasty', text: '👑 Three-peat', title: x.w + ' won the ' + x.eventName + ' title three seasons running' });
-    if (n >= 4) add(x.card, { cls: 'dynasty', text: '👑 Dynasty · ' + n + ' straight', title: x.w + ' has won the ' + x.eventName + ' title ' + n + ' seasons running' });
-
-    // Rivalry: these two schools met in this event's final before.
-    if (x.r) {
-      var key = x.event + '|' + [x.w, x.r].sort().join('|');
-      var before = meetings[key];
-      if (before) {
-        if (before.w === x.r) add(x.card, { cls: 'revenge', text: '⚔️ Revenge', title: 'Lost the ' + before.season + ' ' + x.eventName + ' final to ' + x.r + ', then beat them for this title' });
-        else add(x.card, { cls: 'rematch', text: '🔁 Rematch', title: 'Beat ' + x.r + ' in the ' + before.season + ' ' + x.eventName + ' final too' });
-      }
-      meetings[key] = { w: x.w, season: x.season };
-    }
-  });
-  badges.forEach(function (arr, card) {
-    var box = document.createElement('div');
-    box.className = 'card-badges';
-    box.innerHTML = arr.map(function (b) {
-      return '<span class="feat ' + b.cls + '" title="' + b.title + '">' + b.text + '</span>';
-    }).join('');
-    var school = card.querySelector('.card-school');
-    school.parentNode.insertBefore(box, school.nextSibling);
-  });
 })();
 
 function initParticles() {
