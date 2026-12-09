@@ -42,3 +42,48 @@
 .mk-games li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:.4rem;padding:.15rem .55rem;white-space:nowrap;}
 .mk-games b{color:#FF8A8A;}
 .mk-table tr.mk-off th,.mk-table tr.mk-off td{color:#949cab;font-style:italic;background:rgba(255,255,255,.02);}
+
+/* ==== Race-day look: checkered finish line, start lights, chunky rounded panels.
+   Shapes and colours only, no game artwork. ==== */
+:root{--mk-red:#FF4D4D;--mk-yellow:#FFD23F;--mk-blue:#3DA5FF;--mk-green:#4CD964;}
+body{background:#0c0f17!important;}
+/* Header: sky-to-asphalt with a checkered finish line along the bottom */
+.mk-hero{position:relative;padding-bottom:30px;border-bottom:0!important;background:
+  radial-gradient(ellipse 60% 90% at 85% 0%,rgba(61,165,255,.22),transparent 70%),
+  radial-gradient(ellipse 60% 90% at 10% 0%,rgba(255,77,77,.22),transparent 70%),linear-gradient(#1a1d2b,#0c0f17)!important;}
+.mk-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;
+  background:repeating-conic-gradient(#f5f5f5 0 25%,#111 0 50%) 0 0/24px 24px;border-top:3px solid #111;}
+.mk-hero h1{font-family:'Fredoka',sans-serif!important;font-weight:700!important;font-style:normal!important;letter-spacing:.005em!important;
+  text-shadow:0 4px 0 #b3261e,0 8px 0 rgba(0,0,0,.5);}
+/* Start lights before the kicker */
+.mk-kicker{display:flex;align-items:center;gap:.6rem;color:var(--mk-yellow)!important;font-family:'Fredoka',sans-serif!important;font-weight:600!important;letter-spacing:.12em!important;}
+.mk-kicker::before{content:"";width:62px;height:18px;flex:0 0 auto;border-radius:9px;background:
+  radial-gradient(circle at 10px 9px,var(--mk-red) 6px,transparent 7px),radial-gradient(circle at 31px 9px,var(--mk-yellow) 6px,transparent 7px),
+  radial-gradient(circle at 52px 9px,var(--mk-green) 6px,transparent 7px),#111;box-shadow:0 0 0 2px #333;}
+/* Tabs: chunky buttons */
+.mk-tab{font-family:'Fredoka',sans-serif!important;font-weight:700!important;letter-spacing:.04em!important;border:0!important;
+  background:#2a2f3d!important;box-shadow:0 4px 0 #151821;color:#e5e7eb!important;}
+.mk-tab:hover{transform:translateY(1px);box-shadow:0 3px 0 #151821;}
+.mk-tab.active{background:var(--mk-yellow)!important;color:#1a1300!important;box-shadow:0 4px 0 #b38f00;}
+/* Cards: rounded, raised, like game menu panels */
+.mk-card,.mk-stat{border-radius:22px!important;border:3px solid #2b3140!important;background:#161b27!important;box-shadow:0 6px 0 #0a0d14;}
+.mk-card h2{font-family:'Fredoka',sans-serif!important;font-weight:700!important;letter-spacing:.02em!important;display:flex;align-items:center;gap:.6rem;font-size:1.3rem!important;}
+.mk-card h2::before{content:"";width:22px;height:22px;flex:0 0 auto;border-radius:5px;background:repeating-conic-gradient(#f5f5f5 0 25%,#111 0 50%) 0 0/11px 11px;box-shadow:0 0 0 2px #111;}
+/* Stats: race placards, colored tops */
+.mk-stat{border-top-width:3px!important;}
+.mk-stat:nth-child(3n+1){border-color:var(--mk-red)!important;} .mk-stat:nth-child(3n+2){border-color:var(--mk-yellow)!important;} .mk-stat:nth-child(3n+3){border-color:var(--mk-blue)!important;}
+.mk-stat span{font-family:'Fredoka',sans-serif!important;font-weight:600!important;letter-spacing:.1em!important;}
+.mk-stat b{font-family:'Fredoka',sans-serif!important;font-weight:700!important;font-size:1.6rem!important;}
+.mk-table thead th,.mk-table tbody th{font-family:'Fredoka',sans-serif!important;}
+
+.mk-hero h1{transform-origin:left;}
+@media (max-width:640px){.mk-hero h1{font-size:clamp(2.2rem,10.5vw,3rem)!important;}}
+@media print{
+  .mk-hero{background:none!important;padding-bottom:0;}
+  .mk-hero::after,.mk-kicker::before,.mk-card h2::before{display:none!important;}
+  .mk-hero h1{text-shadow:none!important;color:#000!important;}
+  .mk-card,.mk-stat{box-shadow:none!important;border:1px solid #999!important;background:#fff!important;}
+  body{background:#fff!important;}
+  .mk-card,.mk-card p,.mk-list,.mk-steps,.mk-table td,.mk-stat small,.mk-hero p{color:#222!important;}
+  .mk-card h2,.mk-card h3,.mk-list b,.mk-steps b,.mk-stat b,.mk-table tbody th,.mk-kicker{color:#000!important;}
+}
