@@ -85,6 +85,19 @@
     'mystery': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" shape-rendering="crispEdges" ' + S + '><path d="M0 0H8V8H0Z" fill="#2b2f3a"/><path d="M2 1H6V2H2ZM5 2H6V4H5ZM3 4H5V5H3ZM3 6H5V7H3Z" fill="#FFD166"/></svg>'
   };
 
+
+  /* Bigger pictures for the "up next" card, where a small icon looks lost.
+     Minecraft's is drawn in the page itself (its pixel grass block). */
+  var ART = {
+    'mario-kart': '<svg viewBox="0 0 88 80" class="w-24 h-24 flex-shrink-0 tease-bob" aria-hidden="true" focusable="false">' +
+      '<defs><pattern id="mk-chk" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="skewY(-8)">' +
+      '<rect width="14" height="14" fill="#f4f4f4"/><rect width="7" height="7" fill="#15171c"/><rect x="7" y="7" width="7" height="7" fill="#15171c"/></pattern></defs>' +
+      '<rect x="8" y="6" width="5" height="70" rx="2.5" fill="#c9ccd3"/><circle cx="10.5" cy="6" r="4" fill="#FFD23F"/>' +
+      '<path d="M13 10 C28 2 42 18 58 10 S78 4 84 9 V45 C70 52 56 36 41 44 S22 50 13 46Z" fill="url(#mk-chk)" stroke="#15171c" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M13 10 C28 2 42 18 58 10 S78 4 84 9" fill="none" stroke="#FF4D4D" stroke-width="3" stroke-linecap="round"/>' +
+      '</svg>'
+  };
+
   /* ---- dates ------------------------------------------------------------- */
 
   /** 'YYYY-MM-DD' (+ optional 'HH:MM') -> Date in local time. */
@@ -159,6 +172,7 @@
   root.PSD_EVENTS = {
     events: EVENTS,
     icons: ICONS,
+    art: ART,
     list: list,
     at: at,
     startOf: startOf,
