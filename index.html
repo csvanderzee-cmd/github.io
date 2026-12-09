@@ -124,6 +124,27 @@
             .spot-track { animation: none; }
         }
 
+        /* ── Year at a glance ── a connecting line runs behind the cards on wide screens */
+        .year-list { position: relative; list-style: none; padding: 0; margin: 0; }
+        @media (min-width: 1024px) {
+          .year-list::before { content: ""; position: absolute; left: 2rem; right: 2rem; top: 2.1rem; height: 2px;
+            background: linear-gradient(90deg, rgba(77,171,247,.5), rgba(255,209,102,.5), rgba(255,107,107,.5)); z-index: 0; }
+        }
+        .year-card { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; gap: .6rem;
+          background: #151B26; border: 1px solid rgba(255,255,255,.1); border-radius: 1rem; padding: 1.1rem 1.15rem 1.2rem; }
+        .year-card.is-next { border-color: rgba(253,185,19,.7); box-shadow: 0 0 0 1px rgba(253,185,19,.35), 0 0 30px rgba(253,185,19,.15); }
+        .year-card.is-done { background: #12161f; }
+        .year-card a.year-link { color: #FFD166; font-weight: 700; font-size: .85rem; text-decoration: none; }
+        .year-card a.year-link:hover { text-decoration: underline; }
+        .year-icon { font-size: 1.9rem; line-height: 1; width: 3.2rem; height: 3.2rem; display: flex; align-items: center; justify-content: center;
+          border-radius: .8rem; background: #0B0E14; border: 1px solid rgba(255,255,255,.12); flex-shrink: 0; }
+        .year-pill { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .55rem; border-radius: 9999px;
+          font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+        .year-pill.done     { color: #d1d5db; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+        .year-pill.live     { color: #FFD166; background: rgba(253,185,19,.12); border: 1px solid rgba(253,185,19,.45); }
+        .year-pill.upcoming { color: #4DABF7; background: rgba(77,171,247,.1); border: 1px solid rgba(77,171,247,.4); }
+        .year-pill.soon     { color: #c4b5fd; background: rgba(167,139,250,.1); border: 1px solid rgba(167,139,250,.4); }
+
         /* ── School pills ── */
         .school-pill { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .7rem; border-radius: 9999px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); font-size: .74rem; font-weight: 700; color: #d1d5db; white-space: nowrap; }
         /* Each pill deep-links to that school's record card on the standings page. */
@@ -160,7 +181,7 @@
                           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75 motion-reduce:animate-none"></span>
                           <span class="relative inline-flex rounded-full h-3 w-3 bg-esports-blue-text"></span>
                         </span>
-                        <span>SEASON STARTS SEPTEMBER 21</span>
+                        <span id="status-badge-preseason-text">SEASON STARTS SEPTEMBER 21</span>
                     </div>
                     <div id="status-badge-live" role="status" class="hidden items-center gap-3 px-5 py-2 rounded-sm bg-esports-yellow/10 border-l-4 border-esports-yellow-text text-esports-yellow-text font-display font-bold tracking-widest mb-5">
                         <span class="relative flex h-3 w-3" aria-hidden="true">
@@ -171,15 +192,15 @@
                     </div>
 
                     <h1 class="font-display font-black uppercase leading-[0.9] mb-6 tracking-tight">
-                        <span class="block text-3xl md:text-4xl lg:text-5xl text-gray-400 font-bold tracking-[0.15em] mb-2">Rocket League · 2026-27</span>
-                        <span class="block text-6xl md:text-8xl lg:text-9xl text-white">Fall</span>
-                        <span class="block text-6xl md:text-8xl lg:text-9xl text-transparent bg-clip-text bg-gradient-to-r from-esports-red-text via-esports-yellow-text to-esports-blue-text" role="img" aria-label="Season">Season</span>
+                        <span id="hero-kicker" class="block text-3xl md:text-4xl lg:text-5xl text-gray-400 font-bold tracking-[0.15em] mb-2">Rocket League · 2026-27</span>
+                        <span id="hero-title1" class="block text-6xl md:text-8xl lg:text-9xl text-white">Fall</span>
+                        <span class="block text-6xl md:text-8xl lg:text-9xl text-transparent bg-clip-text bg-gradient-to-r from-esports-red-text via-esports-yellow-text to-esports-blue-text" id="hero-title2">Season</span>
                     </h1>
 
                     <div id="hero-copy-preseason" class="flex flex-col md:flex-row gap-8 items-start md:items-center border-l-4 border-esports-yellow pl-6 mb-6 bg-gradient-to-r from-esports-yellow/10 to-transparent py-4 rounded-r-xl">
                         <p class="text-xl text-gray-200 font-light max-w-xl">
-                            Thirteen schools. Nine weeks. One arena at the end of it.
-                            <strong class="text-white font-bold block mt-1">The 2026-27 season kicks off September 21.</strong>
+                            <span id="hero-pre-line1">Thirteen schools. Nine weeks. One arena at the end of it.</span>
+                            <strong id="hero-pre-line2" class="text-white font-bold block mt-1">The 2026-27 season kicks off September 21.</strong>
                         </p>
                     </div>
                     <div id="hero-copy-live" class="hidden flex-col md:flex-row gap-8 items-start md:items-center border-l-4 border-esports-red pl-6 mb-6 bg-gradient-to-r from-esports-red/10 to-transparent py-4 rounded-r-xl">
@@ -190,6 +211,16 @@
                     </div>
                     <!-- Once the regular season is over, the finals are the only thing
                          left to send people to, so the hero says so in a button. -->
+                    <!-- The page of whichever other game the hero is about, once it has one. -->
+                    <a id="hero-event-cta" href="#"
+                       class="hidden group items-center gap-4 mb-6 max-w-lg rounded-xl px-5 py-4 bg-esports-yellow text-esports-dark hover:bg-esports-yellow-text focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors shadow-[0_0_40px_rgba(253,185,19,0.25)]">
+                        <span id="hero-event-cta-icon" class="text-3xl flex-shrink-0" aria-hidden="true"></span>
+                        <span class="flex-1">
+                            <span id="hero-event-cta-text" class="block font-display font-black uppercase tracking-wider text-2xl leading-none"></span>
+                            <span class="block text-sm font-bold mt-1">Rules, schedule and how it works</span>
+                        </span>
+                        <i data-lucide="arrow-right" class="w-6 h-6 flex-shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true"></i>
+                    </a>
                     <a id="hero-finals-cta" href="/rocket-league/finals.html"
                        class="hidden group items-center gap-4 mb-6 max-w-lg rounded-xl px-5 py-4 bg-esports-yellow text-esports-dark hover:bg-esports-yellow-text focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors shadow-[0_0_40px_rgba(253,185,19,0.25)]">
                         <i data-lucide="trophy" class="w-8 h-8 flex-shrink-0" aria-hidden="true"></i>
@@ -221,7 +252,7 @@
                               <div id="seconds" class="font-display font-bold text-3xl text-esports-red-text" aria-hidden="true">00</div>
                               <div class="text-[11px] uppercase tracking-widest text-gray-400 font-bold" aria-hidden="true">Secs</div>
                             </div>
-                            <div class="col-span-4 text-center text-xs text-gray-400 uppercase pt-1 font-medium" aria-hidden="true">Until First Match · Mon Sept 21, 4:00 PM</div>
+                            <div id="countdown-label" class="col-span-4 text-center text-xs text-gray-400 uppercase pt-1 font-medium" aria-hidden="true">Until First Match · Mon Sept 21, 4:00 PM</div>
                           </div>
                         </div>
                         <p class="sr-only" id="countdown-sr">The season begins Monday, September 21, 2026 at 4:00 PM.</p>
@@ -282,29 +313,29 @@
                 </div>
 
                 <!-- Next-season teaser card -->
-                <div class="hidden lg:flex justify-center lg:justify-end relative">
+                <div id="hero-teaser" class="hidden lg:flex justify-center lg:justify-end relative">
                     <div aria-hidden="true" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[#5DBB63]/15 blur-[80px] rounded-full -z-10"></div>
                     <div class="animate-float relative w-full max-w-md bg-esports-dark/80 backdrop-blur-xl border border-white/20 rounded-3xl p-7 shadow-2xl transform -rotate-1 hover:rotate-0 transition-all duration-500">
                         <!-- Next-season teaser. It only hints: the season is not
                              announced yet, so no name and no link to its pages. -->
                         <div class="flex items-center gap-2 mb-5 pb-3 border-b border-white/20">
                             <svg viewBox="0 0 9 9" class="w-5 h-5" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1" height="1" fill="#9FD8E0"/><rect x="4" y="0" width="1" height="1" fill="#9FD8E0"/><rect x="5" y="0" width="1" height="1" fill="#9FD8E0"/><rect x="6" y="0" width="1" height="1" fill="#9FD8E0"/><rect x="2" y="1" width="1" height="1" fill="#9FD8E0"/><rect x="4" y="1" width="1" height="1" fill="#6FB7C2"/><rect x="5" y="1" width="1" height="1" fill="#6FB7C2"/><rect x="6" y="1" width="1" height="1" fill="#9FD8E0"/><rect x="7" y="1" width="1" height="1" fill="#9FD8E0"/><rect x="6" y="2" width="1" height="1" fill="#6FB7C2"/><rect x="7" y="2" width="1" height="1" fill="#9FD8E0"/><rect x="8" y="2" width="1" height="1" fill="#9FD8E0"/><rect x="5" y="3" width="1" height="1" fill="#A0703C"/><rect x="7" y="3" width="1" height="1" fill="#6FB7C2"/><rect x="8" y="3" width="1" height="1" fill="#9FD8E0"/><rect x="4" y="4" width="1" height="1" fill="#A0703C"/><rect x="7" y="4" width="1" height="1" fill="#6FB7C2"/><rect x="8" y="4" width="1" height="1" fill="#9FD8E0"/><rect x="3" y="5" width="1" height="1" fill="#A0703C"/><rect x="8" y="5" width="1" height="1" fill="#9FD8E0"/><rect x="2" y="6" width="1" height="1" fill="#A0703C"/><rect x="7" y="6" width="1" height="1" fill="#9FD8E0"/><rect x="1" y="7" width="1" height="1" fill="#A0703C"/><rect x="0" y="8" width="1" height="1" fill="#A0703C"/></svg>
-                            <span class="text-white font-display font-bold uppercase tracking-widest text-sm">Next Season</span>
-                            <span class="ml-auto text-[#86E08B] text-xs uppercase tracking-widest font-bold px-2 py-1 rounded border border-[#5DBB63]/50 bg-[#5DBB63]/10">Spring 2027</span>
+                            <span id="teaser-label" class="text-white font-display font-bold uppercase tracking-widest text-sm">Next Season</span>
+                            <span id="teaser-badge" class="ml-auto text-[#86E08B] text-xs uppercase tracking-widest font-bold px-2 py-1 rounded border border-[#5DBB63]/50 bg-[#5DBB63]/10">Spring 2027</span>
                         </div>
 
                         <div class="flex items-center gap-5">
-                            <svg viewBox="0 0 8 8" class="w-20 h-20 flex-shrink-0 drop-shadow-[0_6px_14px_rgba(93,187,99,0.35)] tease-bob" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1" fill="#5DBB63"/><rect x="1" y="0" width="1" height="1" fill="#4A9A4F"/><rect x="2" y="0" width="1" height="1" fill="#5DBB63"/><rect x="3" y="0" width="1" height="1" fill="#5DBB63"/><rect x="4" y="0" width="1" height="1" fill="#4A9A4F"/><rect x="5" y="0" width="1" height="1" fill="#5DBB63"/><rect x="6" y="0" width="1" height="1" fill="#5DBB63"/><rect x="7" y="0" width="1" height="1" fill="#4A9A4F"/><rect x="0" y="1" width="1" height="1" fill="#5DBB63"/><rect x="1" y="1" width="1" height="1" fill="#5DBB63"/><rect x="2" y="1" width="1" height="1" fill="#4A9A4F"/><rect x="3" y="1" width="1" height="1" fill="#5DBB63"/><rect x="4" y="1" width="1" height="1" fill="#5DBB63"/><rect x="5" y="1" width="1" height="1" fill="#5DBB63"/><rect x="6" y="1" width="1" height="1" fill="#4A9A4F"/><rect x="7" y="1" width="1" height="1" fill="#5DBB63"/><rect x="0" y="2" width="1" height="1" fill="#4A9A4F"/><rect x="1" y="2" width="1" height="1" fill="#8B5A2B"/><rect x="2" y="2" width="1" height="1" fill="#5DBB63"/><rect x="3" y="2" width="1" height="1" fill="#8B5A2B"/><rect x="4" y="2" width="1" height="1" fill="#4A9A4F"/><rect x="5" y="2" width="1" height="1" fill="#5DBB63"/><rect x="6" y="2" width="1" height="1" fill="#8B5A2B"/><rect x="7" y="2" width="1" height="1" fill="#4A9A4F"/><rect x="0" y="3" width="1" height="1" fill="#8B5A2B"/><rect x="1" y="3" width="1" height="1" fill="#8B5A2B"/><rect x="2" y="3" width="1" height="1" fill="#6E4520"/><rect x="3" y="3" width="1" height="1" fill="#8B5A2B"/><rect x="4" y="3" width="1" height="1" fill="#8B5A2B"/><rect x="5" y="3" width="1" height="1" fill="#8B5A2B"/><rect x="6" y="3" width="1" height="1" fill="#6E4520"/><rect x="7" y="3" width="1" height="1" fill="#8B5A2B"/><rect x="0" y="4" width="1" height="1" fill="#8B5A2B"/><rect x="1" y="4" width="1" height="1" fill="#6E4520"/><rect x="2" y="4" width="1" height="1" fill="#8B5A2B"/><rect x="3" y="4" width="1" height="1" fill="#8B5A2B"/><rect x="4" y="4" width="1" height="1" fill="#6E4520"/><rect x="5" y="4" width="1" height="1" fill="#8B5A2B"/><rect x="6" y="4" width="1" height="1" fill="#8B5A2B"/><rect x="7" y="4" width="1" height="1" fill="#8B5A2B"/><rect x="0" y="5" width="1" height="1" fill="#8B5A2B"/><rect x="1" y="5" width="1" height="1" fill="#8B5A2B"/><rect x="2" y="5" width="1" height="1" fill="#8B5A2B"/><rect x="3" y="5" width="1" height="1" fill="#6E4520"/><rect x="4" y="5" width="1" height="1" fill="#8B5A2B"/><rect x="5" y="5" width="1" height="1" fill="#8B5A2B"/><rect x="6" y="5" width="1" height="1" fill="#6E4520"/><rect x="7" y="5" width="1" height="1" fill="#8B5A2B"/><rect x="0" y="6" width="1" height="1" fill="#6E4520"/><rect x="1" y="6" width="1" height="1" fill="#8B5A2B"/><rect x="2" y="6" width="1" height="1" fill="#8B5A2B"/><rect x="3" y="6" width="1" height="1" fill="#8B5A2B"/><rect x="4" y="6" width="1" height="1" fill="#8B5A2B"/><rect x="5" y="6" width="1" height="1" fill="#6E4520"/><rect x="6" y="6" width="1" height="1" fill="#8B5A2B"/><rect x="7" y="6" width="1" height="1" fill="#8B5A2B"/><rect x="0" y="7" width="1" height="1" fill="#8B5A2B"/><rect x="1" y="7" width="1" height="1" fill="#8B5A2B"/><rect x="2" y="7" width="1" height="1" fill="#6E4520"/><rect x="3" y="7" width="1" height="1" fill="#8B5A2B"/><rect x="4" y="7" width="1" height="1" fill="#8B5A2B"/><rect x="5" y="7" width="1" height="1" fill="#8B5A2B"/><rect x="6" y="7" width="1" height="1" fill="#8B5A2B"/><rect x="7" y="7" width="1" height="1" fill="#6E4520"/></svg>
+                            <span id="teaser-art" class="contents"><svg viewBox="0 0 8 8" class="w-20 h-20 flex-shrink-0 drop-shadow-[0_6px_14px_rgba(93,187,99,0.35)] tease-bob" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1" fill="#5DBB63"/><rect x="1" y="0" width="1" height="1" fill="#4A9A4F"/><rect x="2" y="0" width="1" height="1" fill="#5DBB63"/><rect x="3" y="0" width="1" height="1" fill="#5DBB63"/><rect x="4" y="0" width="1" height="1" fill="#4A9A4F"/><rect x="5" y="0" width="1" height="1" fill="#5DBB63"/><rect x="6" y="0" width="1" height="1" fill="#5DBB63"/><rect x="7" y="0" width="1" height="1" fill="#4A9A4F"/><rect x="0" y="1" width="1" height="1" fill="#5DBB63"/><rect x="1" y="1" width="1" height="1" fill="#5DBB63"/><rect x="2" y="1" width="1" height="1" fill="#4A9A4F"/><rect x="3" y="1" width="1" height="1" fill="#5DBB63"/><rect x="4" y="1" width="1" height="1" fill="#5DBB63"/><rect x="5" y="1" width="1" height="1" fill="#5DBB63"/><rect x="6" y="1" width="1" height="1" fill="#4A9A4F"/><rect x="7" y="1" width="1" height="1" fill="#5DBB63"/><rect x="0" y="2" width="1" height="1" fill="#4A9A4F"/><rect x="1" y="2" width="1" height="1" fill="#8B5A2B"/><rect x="2" y="2" width="1" height="1" fill="#5DBB63"/><rect x="3" y="2" width="1" height="1" fill="#8B5A2B"/><rect x="4" y="2" width="1" height="1" fill="#4A9A4F"/><rect x="5" y="2" width="1" height="1" fill="#5DBB63"/><rect x="6" y="2" width="1" height="1" fill="#8B5A2B"/><rect x="7" y="2" width="1" height="1" fill="#4A9A4F"/><rect x="0" y="3" width="1" height="1" fill="#8B5A2B"/><rect x="1" y="3" width="1" height="1" fill="#8B5A2B"/><rect x="2" y="3" width="1" height="1" fill="#6E4520"/><rect x="3" y="3" width="1" height="1" fill="#8B5A2B"/><rect x="4" y="3" width="1" height="1" fill="#8B5A2B"/><rect x="5" y="3" width="1" height="1" fill="#8B5A2B"/><rect x="6" y="3" width="1" height="1" fill="#6E4520"/><rect x="7" y="3" width="1" height="1" fill="#8B5A2B"/><rect x="0" y="4" width="1" height="1" fill="#8B5A2B"/><rect x="1" y="4" width="1" height="1" fill="#6E4520"/><rect x="2" y="4" width="1" height="1" fill="#8B5A2B"/><rect x="3" y="4" width="1" height="1" fill="#8B5A2B"/><rect x="4" y="4" width="1" height="1" fill="#6E4520"/><rect x="5" y="4" width="1" height="1" fill="#8B5A2B"/><rect x="6" y="4" width="1" height="1" fill="#8B5A2B"/><rect x="7" y="4" width="1" height="1" fill="#8B5A2B"/><rect x="0" y="5" width="1" height="1" fill="#8B5A2B"/><rect x="1" y="5" width="1" height="1" fill="#8B5A2B"/><rect x="2" y="5" width="1" height="1" fill="#8B5A2B"/><rect x="3" y="5" width="1" height="1" fill="#6E4520"/><rect x="4" y="5" width="1" height="1" fill="#8B5A2B"/><rect x="5" y="5" width="1" height="1" fill="#8B5A2B"/><rect x="6" y="5" width="1" height="1" fill="#6E4520"/><rect x="7" y="5" width="1" height="1" fill="#8B5A2B"/><rect x="0" y="6" width="1" height="1" fill="#6E4520"/><rect x="1" y="6" width="1" height="1" fill="#8B5A2B"/><rect x="2" y="6" width="1" height="1" fill="#8B5A2B"/><rect x="3" y="6" width="1" height="1" fill="#8B5A2B"/><rect x="4" y="6" width="1" height="1" fill="#8B5A2B"/><rect x="5" y="6" width="1" height="1" fill="#6E4520"/><rect x="6" y="6" width="1" height="1" fill="#8B5A2B"/><rect x="7" y="6" width="1" height="1" fill="#8B5A2B"/><rect x="0" y="7" width="1" height="1" fill="#8B5A2B"/><rect x="1" y="7" width="1" height="1" fill="#8B5A2B"/><rect x="2" y="7" width="1" height="1" fill="#6E4520"/><rect x="3" y="7" width="1" height="1" fill="#8B5A2B"/><rect x="4" y="7" width="1" height="1" fill="#8B5A2B"/><rect x="5" y="7" width="1" height="1" fill="#8B5A2B"/><rect x="6" y="7" width="1" height="1" fill="#8B5A2B"/><rect x="7" y="7" width="1" height="1" fill="#6E4520"/></svg></span>
                             <div>
-                                <p class="tease-pixel text-white text-lg leading-snug">Are you ready<br>for next season?<span class="tease-cursor" aria-hidden="true"></span></p>
-                                <p class="text-gray-400 text-sm mt-2">Something is being built.</p>
+                                <p class="tease-pixel text-white text-lg leading-snug"><span id="teaser-line1">Are you ready<br>for next season?</span><span class="tease-cursor" aria-hidden="true"></span></p>
+                                <p id="teaser-line2" class="text-gray-400 text-sm mt-2">Something is being built.</p>
                             </div>
                         </div>
 
                         <div class="mt-6 pt-3 border-t border-white/20">
                             <div class="flex items-center justify-center gap-2 text-xs text-gray-500 uppercase tracking-wider font-bold">
                                 <span class="tease-block" style="background:#8B5A2B" aria-hidden="true"></span>
-                                <span>Details drop soon</span>
+                                <span id="teaser-foot">Details drop soon</span>
                                 <span class="tease-block" style="background:#5DBB63" aria-hidden="true"></span>
                             </div>
                         </div>
@@ -316,6 +347,22 @@
 
 
     <main id="main-content">
+
+        <!-- ─── THE YEAR AT A GLANCE ───
+             Every league and one-day tournament in date order, drawn from
+             data/events.js. Each card works out its own status from the date. -->
+        <section id="year" class="py-12 bg-esports-dark border-t border-white/10 relative z-20" aria-labelledby="year-heading">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-6">
+                    <div>
+                        <span class="text-esports-yellow-text text-sm font-bold tracking-[0.2em] uppercase block mb-2">Leagues &amp; Tournaments</span>
+                        <h2 id="year-heading" class="font-display text-4xl md:text-5xl font-black uppercase text-white">2026-27 at a Glance</h2>
+                    </div>
+                    <p class="text-gray-400 text-sm max-w-sm">Leagues run for weeks and end in a finals day. Tournaments are one Saturday, live at the arena.</p>
+                </div>
+                <ol id="year-list" class="year-list grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></ol>
+            </div>
+        </section>
 
         <!-- ─── CONTACT BAR ─── -->
         <div class="bg-gradient-to-r from-esports-blue/20 via-esports-card to-esports-yellow/10 border-b border-white/10 relative z-30" role="complementary" aria-label="League contact information">
@@ -599,7 +646,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-8">
                     <div>
                         <span id="spotlight-week" class="text-esports-yellow-text text-sm font-bold tracking-[0.2em] uppercase block mb-2"></span>
-                        <h2 id="spotlight-heading" class="font-display text-4xl md:text-5xl font-black uppercase text-white">Season All-Stars</h2>
+                        <h2 id="spotlight-heading" class="font-display text-4xl md:text-5xl font-black uppercase text-white">Rocket League All-Stars</h2>
                     </div>
                     <p class="text-gray-400 text-sm max-w-sm">
                         The top ten in each division: every holder of a Unique badge (the league leaders in score, goals, saves, assists, wins and more), then the best by Average Score (weighted).
@@ -801,6 +848,7 @@
     <script src="/data/leagues.js"></script>
     <script src="/data/psd-data.js"></script>
     <script src="/data/badges.js"></script>
+    <script src="/data/events.js"></script>
     <script>
     lucide.createIcons();
 
@@ -1058,8 +1106,204 @@
       if (EL[ids[3]]) EL[ids[3]].textContent = s;
     }
 
+    /* ── Year at a glance + the hero's subject ──────────────────────────────
+       data/events.js lists every league and tournament. The hero stays the
+       Rocket League hero (and all of its phases below) until the Rocket
+       League finals are over; from then on it is about whichever event is
+       under way or next. Add ?now=2027-02-10 to the address to preview a day.
+       ---------------------------------------------------------------------- */
+    var EV = window.PSD_EVENTS;
+    ['hero-kicker','hero-title1','hero-title2','hero-pre-line1','hero-pre-line2',
+     'status-badge-preseason-text','countdown-label','countdown-sr','hero-event-cta',
+     'hero-event-cta-text','hero-event-cta-icon','hero-teaser','teaser-label','teaser-badge',
+     'teaser-art','teaser-line1','teaser-line2','teaser-foot'
+    ].forEach(function (id) { EL[id] = document.getElementById(id); });
+    var TEASER_ART = EL['teaser-art'] ? EL['teaser-art'].innerHTML : '';
+
+    function evEsc(t) {
+      return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function fmt(d, opts) { return d.toLocaleDateString('en-US', opts); }
+    var SHORT = { month: 'short', day: 'numeric' };
+    var LONG  = { weekday: 'long', month: 'long', day: 'numeric' };
+
+    function setText(id, t) { if (EL[id] && EL[id].textContent !== t) EL[id].textContent = t; }
+
+    /* One timeline card. Status comes from the date, so nothing here needs
+       editing as the year goes by. */
+    function yearCard(e, now, isNext) {
+      var st = EV.status(e, now);
+      var hidden = !e.announced;
+      var s = EV.at(e.start), end = EV.at(e.end || e.start);
+      var icon = EV.icons[hidden ? 'mystery' : e.game] || '';
+      var kind = e.kind === 'league' ? 'League' : 'One-Day Tournament';
+      var when = e.kind === 'league'
+        ? fmt(s, SHORT) + ' – ' + fmt(end, SHORT)
+        : fmt(s, { weekday: 'short', month: 'short', day: 'numeric' });
+
+      var pill, pillCls;
+      if (st === 'done') {
+        pill = e.champions ? '🏆 Champions crowned' : (e.kind === 'league' ? 'Season complete' : 'Complete'); pillCls = 'done';
+      } else if (st === 'today') {
+        pill = '● ' + (e.kind === 'league' ? (e.endLabel || 'Finals') + ' today' : 'Today'); pillCls = 'live';
+      } else if (st === 'live') {
+        var last = EV.at(e.end);
+        pill = '● Live · ' + (e.endLabel || 'Finals') + ' ' + fmt(last, SHORT); pillCls = 'live';
+      } else if (e.comingSoon || hidden) {
+        pill = 'Coming soon'; pillCls = 'soon';
+      } else {
+        pill = (e.kind === 'league' ? 'Starts ' : '') + fmt(s, SHORT); pillCls = 'upcoming';
+      }
+
+      var name = hidden ? 'Something is being built' : e.name;
+      var sub  = hidden ? kind : (e.kind === 'league' ? (e.season || 'League') : kind);
+      var extra = '';
+      if (st === 'done' && e.champions) {
+        extra = '<p class="text-sm text-gray-300"><span class="text-gray-500 text-xs font-bold uppercase tracking-widest block mb-0.5">Champions</span>' + evEsc(e.champions) + '</p>';
+      }
+      var link = (!hidden && e.href)
+        ? '<a class="year-link mt-auto pt-1" href="' + evEsc(e.href) + '">' +
+            (st === 'done' ? 'Results &amp; recap' : st === 'upcoming' ? 'Details' : 'Follow along') +
+            ' <span aria-hidden="true">→</span><span class="sr-only"> for ' + evEsc(e.name) + '</span></a>'
+        : '';
+
+      return '<li><article class="year-card' + (isNext ? ' is-next' : '') + (st === 'done' ? ' is-done' : '') + '">' +
+        '<div class="flex items-start gap-3">' +
+          '<span class="year-icon" aria-hidden="true">' + icon + '</span>' +
+          '<div class="min-w-0 flex-1">' +
+            '<span class="year-pill ' + pillCls + '">' + evEsc(pill) + '</span>' +
+            (isNext ? '<span class="sr-only"> (up next)</span>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div>' +
+          '<h3 class="font-display font-black text-2xl uppercase text-white leading-tight">' + evEsc(name) + '</h3>' +
+          '<p class="text-[11px] uppercase tracking-widest text-gray-400 font-bold mt-0.5">' + evEsc(sub) + '</p>' +
+        '</div>' +
+        '<p class="text-sm text-gray-300 font-semibold">' + evEsc(when) + '</p>' +
+        extra + link +
+      '</article></li>';
+    }
+
+    var yearKey = '';
+    function renderYear(now, feat) {
+      var list = document.getElementById('year-list');
+      if (!list || !EV) return;
+      // Redrawn only when a status changes, not on every tick of the clock.
+      var events = EV.list();
+      var key = events.map(function (e) { return e.id + EV.status(e, now); }).join('|') + (feat ? feat.id : '');
+      if (key === yearKey) return;
+      yearKey = key;
+      list.innerHTML = events.map(function (e) { return yearCard(e, now, e === feat); }).join('');
+    }
+
+    /* The spring teaser card beside the hero, now pointed at whatever comes
+       after the hero's event. Minecraft keeps its pixel art. */
+    function renderTeaser(now, feat) {
+      var nx = feat ? EV.after(feat, now) : null;
+      if (!EL['hero-teaser']) return;
+      if (!nx) { EL['hero-teaser'].classList.remove('lg:flex'); return; }
+      EL['hero-teaser'].classList.add('lg:flex');
+      var s = EV.at(nx.start);
+      if (!nx.announced) {
+        setText('teaser-label', 'Next Season');
+        setText('teaser-badge', fmt(s, { month: 'long' }) + ' ' + s.getFullYear());
+        return; // the original "Are you ready / Something is being built" copy stays
+      }
+      setText('teaser-label', 'Up Next');
+      setText('teaser-badge', (nx.kind === 'league' ? 'Starts ' : '') + fmt(s, SHORT));
+      var art = nx.game === 'minecraft' ? TEASER_ART
+        : '<span class="w-20 h-20 flex-shrink-0 flex items-center justify-center text-[3.6rem] tease-bob" aria-hidden="true">' + (EV.icons[nx.game] || '') + '</span>';
+      if (EL['teaser-art'].getAttribute('data-game') !== nx.game) {
+        EL['teaser-art'].innerHTML = art;
+        EL['teaser-art'].setAttribute('data-game', nx.game);
+      }
+      setText('teaser-line1', nx.name + (nx.kind === 'league' ? ' League' : ''));
+      setText('teaser-line2', nx.kind === 'league'
+        ? 'Spring league starts ' + fmt(s, LONG) + '.'
+        : 'One day of racing: ' + fmt(s, LONG) + '.');
+      setText('teaser-foot', nx.href ? 'Details are up' : 'Details drop soon');
+    }
+
+    /* The hero for any event other than Rocket League. */
+    function renderEventHero(now, e) {
+      ['hero-copy-live','finals-hero-wrapper','finals-tba-banner','hero-finals-cta'].forEach(function (id) { show(EL[id], false); });
+
+      if (!e) {
+        // The whole year is done.
+        setText('hero-kicker', 'PSD Esports · 2026-27');
+        setText('hero-title1', 'Season');
+        setText('hero-title2', 'Complete');
+        setText('hero-pre-line1', 'Thank you to every player, coach and family.');
+        setText('hero-pre-line2', 'See you next school year.');
+        show(EL['status-badge-preseason'], false); show(EL['status-badge-live'], false);
+        show(EL['hero-copy-preseason'], true, 'flex');
+        show(EL['countdown-wrapper'], false); show(EL['finals-day-banner'], false);
+        show(EL['hero-event-cta'], false);
+        return;
+      }
+
+      var st = EV.status(e, now);
+      var s = EV.at(e.start), last = EV.at(e.end || e.start);
+      var league = e.kind === 'league';
+
+      setText('hero-kicker', (league ? (e.season || 'League') : 'Tournament') + ' · 2026-27');
+      setText('hero-title1', e.name);
+      setText('hero-title2', st === 'upcoming' ? 'Up Next' : st === 'today' ? 'Today' : 'Is Live');
+      setText('hero-pre-line1', e.blurb || '');
+      setText('hero-pre-line2',
+        st === 'upcoming' ? (league ? 'The season starts ' + fmt(s, LONG) + '.' : fmt(s, LONG) + '.')
+        : st === 'live'   ? (e.endLabel || 'Finals') + ' day: ' + fmt(last, LONG) + '.'
+        : 'It all comes down to today.');
+      show(EL['hero-copy-preseason'], true, 'flex');
+
+      var up = st === 'upcoming';
+      show(EL['status-badge-preseason'], up, 'inline-flex');
+      show(EL['status-badge-live'], !up, 'inline-flex');
+      if (up) setText('status-badge-preseason-text', (league ? 'STARTS ' : '') + fmt(s, { weekday: league ? undefined : 'short', month: 'long', day: 'numeric' }).toUpperCase());
+      else setText('status-badge-live-text', st === 'today'
+        ? (league ? (e.endLabel || 'Finals').toUpperCase() + ' TODAY' : 'TOURNAMENT TODAY')
+        : e.name.toUpperCase() + ' LEAGUE LIVE');
+
+      // Count down to the start, or for a live league to its big last day.
+      var target = up ? EV.startOf(e) : (st === 'live' ? last : null);
+      show(EL['countdown-wrapper'], !!target);
+      show(EL['finals-day-banner'], st === 'today');
+      if (st === 'today') {
+        setText('finals-banner-text', e.name + ' ' + (league ? (e.endLabel || 'Finals') : 'Tournament') + ' Today!');
+        setText('finals-banner-sub', 'It all comes down to today.');
+      }
+      if (target) {
+        var what = up ? (league ? 'Kickoff' : 'Tournament Day') : (e.endLabel || 'Finals') + ' Day';
+        setText('countdown-label', 'Until ' + what + ' · ' + fmt(target, { weekday: 'short', month: 'short', day: 'numeric' }));
+        setText('countdown-sr', e.name + ': ' + what.toLowerCase() + ' is ' + fmt(target, LONG) + '.');
+        if (EL['countdown-wrapper']) EL['countdown-wrapper'].setAttribute('aria-label', 'Countdown to ' + e.name + ' ' + what.toLowerCase());
+        writeClock(Math.max(0, target - now), ['days','hours','minutes','seconds']);
+      }
+
+      var hasPage = !!(e.href && e.announced);
+      show(EL['hero-event-cta'], hasPage, 'flex');
+      if (hasPage) {
+        EL['hero-event-cta'].setAttribute('href', e.href);
+        setText('hero-event-cta-text', e.name + (league ? ' League' : ' Tournament'));
+        if (EL['hero-event-cta-icon'].getAttribute('data-game') !== e.game) {
+          EL['hero-event-cta-icon'].innerHTML = EV.icons[e.game] || '';
+          EL['hero-event-cta-icon'].setAttribute('data-game', e.game);
+        }
+      }
+    }
+
     function renderHero() {
-      var now    = new Date();
+      var now  = EV ? EV.now() : new Date();
+      var feat = EV ? EV.featured(now) : null;
+      if (EV) { renderYear(now, feat); renderTeaser(now, feat); }
+      if (EV && (!feat || feat.id !== 'rocket-league')) { renderEventHero(now, feat); return; }
+      show(EL['hero-event-cta'], false);
+      renderRocketLeagueHero(now);
+    }
+
+    function renderRocketLeagueHero(now) {
       var phase  = PSD.seasonPhase(now);
       var start  = PSD.seasonStart();
       var finals = PSD.finalsStart();
