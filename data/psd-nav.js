@@ -100,7 +100,8 @@
     {
       id: 'rocket-league',
       name: 'Rocket League',
-      icon: '🚀',
+      /* Drawn icons (inline SVG): they look the same on every device, unlike emoji. */
+      icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 24" style="height:1.15em;width:auto;vertical-align:-0.22em" aria-hidden="true" focusable="false"><path d="M0.3 15.6 3.1 14.4 3.1 17.6Z" fill="#FFD166"/><g transform="translate(33.2 0) scale(-1 1)"><path d="M2 19 2.6 15 9 14.2 14.6 10.6H22L25.6 14 30.2 15 31.2 19Z" fill="#FF8A1F"/><path d="M15.4 11.8H21.4L23.6 14.2H12.4Z" fill="#2E9BFF"/><path d="M2.4 17.4H31" stroke="#c2600c" stroke-width="1.1"/><circle cx="8.6" cy="19" r="3.5" fill="#15171c"/><circle cx="8.6" cy="19" r="1.4" fill="#9aa0a6"/><circle cx="24.8" cy="19" r="3.5" fill="#15171c"/><circle cx="24.8" cy="19" r="1.4" fill="#9aa0a6"/></g><circle cx="30.6" cy="6.4" r="5.6" fill="#f4f4f4"/><path d="M30.60 4.10 32.79 5.69 31.95 8.26 29.25 8.26 28.41 5.69Z" fill="#15171c"/><path d="M30.60 4.10 L30.60 0.80" stroke="#15171c" stroke-width=".8"/><path d="M32.79 5.69 L35.93 4.67" stroke="#15171c" stroke-width=".8"/><path d="M31.95 8.26 L33.89 10.93" stroke="#15171c" stroke-width=".8"/><path d="M29.25 8.26 L27.31 10.93" stroke="#15171c" stroke-width=".8"/><path d="M28.41 5.69 L25.27 4.67" stroke="#15171c" stroke-width=".8"/><circle cx="30.6" cy="6.4" r="5.6" fill="none" stroke="#15171c" stroke-width=".7"/></svg>',
       accent: '#4DABF7',
       /* groups render as labelled blocks inside the dropdown */
       groups: [
@@ -137,7 +138,7 @@
     {
       id: 'smash',
       name: 'Smash Bros',
-      icon: '⚔️',
+      icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" style="height:1.15em;width:auto;vertical-align:-0.22em" aria-hidden="true" focusable="false"><path d="M0 0H17L11 24H0Z" fill="#FF4D4D"/><path d="M17 0H28V24H11Z" fill="#3D9BFF"/><g transform="skewX(-12) translate(3.4 0)" fill="#fff" stroke="#15171c" stroke-width="1.3" stroke-linejoin="round" paint-order="stroke"><path d="M3.6 6H7.2L9 13.4 10.8 6H14.4L10.9 18H7.1Z"/><path d="M15.2 6H22.6V8.9H18.4V10.6H22.6V18H15.2V15.1H19.4V13.4H15.2Z"/></g></svg>',
       accent: '#FDB913',
 
       groups: [
