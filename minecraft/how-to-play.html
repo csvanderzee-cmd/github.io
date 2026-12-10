@@ -11,7 +11,7 @@
     <link rel="alternate icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta name="theme-color" content="#0B0E14">
-    <meta name="description" content="How to join and host a Minecraft Capture the Flag match, with host commands and a match-day checklist.">
+    <meta name="description" content="How players join a Minecraft Capture the Flag match.">
     <title>How to Play | Minecraft Capture the Flag | PSD Esports</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,23 +42,14 @@
     <div class="max-w-6xl mx-auto px-4 pt-10 pb-6">
         <p class="mc-kicker">Minecraft Capture the Flag</p>
         <h1 class="font-display font-black uppercase italic text-4xl md:text-6xl leading-[0.9] text-white">How to Play</h1>
-        <p class="mt-3 text-gray-400 max-w-2xl">Joining, hosting and running a weekly match.</p>
+        <p class="mt-3 text-gray-400 max-w-2xl">Joining a weekly match.</p>
     </div>
     <nav class="max-w-6xl mx-auto px-4 pb-4" aria-label="Minecraft Capture the Flag pages">
-        <div class="mc-tabs"><a href="/minecraft/index.html" class="mc-tab">Overview</a><a href="/minecraft/rules.html" class="mc-tab">Rules</a><a href="/minecraft/how-to-play.html" class="mc-tab active" aria-current="page">How to Play</a><a href="/minecraft/strategy.html" class="mc-tab">Strategy</a><a href="/minecraft/schedule.html" class="mc-tab">Schedule</a><a href="/minecraft/standings.html" class="mc-tab">Standings</a><a href="/minecraft/finals.html" class="mc-tab">Finals</a></div>
+        <div class="mc-tabs"><a href="/minecraft/index.html" class="mc-tab">Overview</a><a href="/minecraft/rules.html" class="mc-tab">Rules</a><a href="/minecraft/how-to-play.html" class="mc-tab active" aria-current="page">How to Play</a><a href="/minecraft/how-to-host.html" class="mc-tab">How to Host</a><a href="/minecraft/strategy.html" class="mc-tab">Strategy</a><a href="/minecraft/schedule.html" class="mc-tab">Schedule</a><a href="/minecraft/standings.html" class="mc-tab">Standings</a><a href="/minecraft/finals.html" class="mc-tab">Finals</a></div>
     </nav>
 </header>
 
 <main class="max-w-6xl mx-auto px-4 pb-16">
-
-<section class="mc-card "><h2><span class="mc-ico mc-ico-computer" aria-hidden="true"></span>Hosting a match</h2><ul class="mc-list">
-  <li>Use a reliable computer that nobody plays on during the match.</li>
-  <li>Use a <b>fresh copy of the map</b> (.mcworld) for every match: download it from <b>Google Classroom</b> and import it.</li>
-  <li>Start hosting and share the join code with both teams in <b>Google Chat</b>.</li>
-  <li>The map is already set to <b>5v5</b>, a <b>10-point mercy rule</b> and a <b>20-minute</b> timer.</li>
-  <li><b>No pausing</b> during league matches. If the world crashes, restart from 0&ndash;0 on a fresh copy of the map (see <a href="/minecraft/rules.html">Rules 1</a>).</li>
-  <li>When the match ends, each coach screenshots the <b>chat showing the game stats</b> (see <a href="/minecraft/rules.html">Rules 4</a>).</li>
-</ul></section>
 
 <section class="mc-card "><h2><span class="mc-ico mc-ico-door" aria-hidden="true"></span>Joining a match (players)</h2><ol class="mc-steps">
   <li>Open Minecraft Education and choose <b>Join World</b>. Enter the four-picture <b>join code</b> the host shares in Google Chat.</li>
@@ -66,29 +57,7 @@
   <li>"Talk" to the team manager and choose <b>Join as Player</b>. Wait for the host to start the match.</li>
 </ol></section>
 
-<section class="mc-card "><h2><span class="mc-ico mc-ico-command" aria-hidden="true"></span>Host commands</h2><div class="overflow-x-auto"><table class="mc-table">
-  <caption class="sr-only">Commands the host types in chat</caption>
-  <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
-  <tbody>
-    <tr><td><code>/function start</code></td><td>Starts the match</td></tr>
-    <tr><td><code>/list</code></td><td>Shows everyone in the world. Check it&rsquo;s only the players and the host before starting</td></tr>
-    <tr><td><code>/kick</code> <i>player name</i></td><td>Removes someone who shouldn&rsquo;t be in the world</td></tr>
-    <tr><td><code>/say</code> <i>message</i></td><td>Sends a message to everyone in the game, e.g. &ldquo;Match starts in 1 minute&rdquo;</td></tr>
-        <tr><td><code>/tag @s add spectator</code></td><td>Host switches to spectator mode. Only the host; no one else spectates in the world</td></tr>
-    <tr><td><code>/tag @s remove spectator</code></td><td>Leaves spectator mode</td></tr>
-    <tr><td><code>/function 3team</code> &hellip; <code>/function 10team</code></td><td>Team size, 3 to 10 a side. The map is already set to <code>5team</code> for league matches</td></tr>
-    <tr><td><code>/function 15min</code>, <code>10min</code>&hellip;</td><td>Shortens the match. League matches use the full 20 minutes, so these are not needed</td></tr>
-  </tbody>
-</table></div></section>
-
-<section class="mc-card "><h2><span class="mc-ico mc-ico-clock" aria-hidden="true"></span>Match day, step by step</h2><ol class="mc-steps">
-  <li><b>15 minutes before:</b> host downloads a fresh copy of the map from Google Classroom, opens it and shares the join code in Google Chat.</li>
-  <li><b>Players join</b> and pick their team at the team manager.</li>
-  <li><b>Both coaches confirm</b> rosters and settings, and sort out any technical issues. There is no pausing once the match starts.</li>
-  <li><b>Host starts</b> the match with <code>/function start</code>.</li>
-  <li><b>When the match ends:</b> each coach screenshots the chat showing the game stats.</li>
-  <li><b>Both coaches submit the result</b> in Google Classroom the same day, each with their screenshot.</li>
-</ol></section>
+<section class="mc-card "><h2><span class="mc-ico mc-ico-computer" aria-hidden="true"></span>Hosting?</h2><p>Step-by-step directions with screenshots are on <a href="/minecraft/how-to-host.html">How to Host</a>.</p></section>
 
 <section class="mc-card "><h2><span class="mc-ico mc-ico-globe" aria-hidden="true"></span>Schools outside the district</h2><p id="outside-schools">Minecraft Education join codes only work inside one school organization. So every player is in the same one, PSD provides district logins to players at schools outside the district. Minecraft accounts are attached to your school esports logins.</p></section>
 
