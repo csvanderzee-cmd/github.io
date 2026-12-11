@@ -24,9 +24,8 @@
      blurb     one short line for the hero when this event is up next
      comingSoon true shows "Coming soon" instead of the date on its card
 
-   To make Minecraft public: set href to '/minecraft/index.html' (and take
-   the Draft bar and noindex tag off the minecraft pages).
-   To make Mario Kart public: same, with '/mario-kart/index.html'.
+   To make Mario Kart public: set href to '/mario-kart/index.html' (and take
+   the Draft bar and noindex tag off the mario-kart pages).
    ========================================================================== */
 
 (function (root) {
@@ -56,7 +55,7 @@
       name: 'Minecraft', season: 'Spring League',
       start: '2027-02-01',
       end: '2027-05-22', endLabel: 'Competition',
-      href: '',                       // '/minecraft/index.html' when it goes live
+      href: '/minecraft/index.html',
       announced: true,
       champions: '',
       blurb: 'Elementary and middle school teams, building toward one big competition day.'

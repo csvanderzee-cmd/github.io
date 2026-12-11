@@ -152,6 +152,35 @@
           ]
         }
       ]
+    },
+    {
+      id: 'minecraft',
+      name: 'Minecraft',
+      icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" shape-rendering="crispEdges" style="height:1.1em;width:auto;vertical-align:-0.2em" aria-hidden="true" focusable="false"><path d="M0 0H8V2H0Z" fill="#5DBB63"/><path d="M1 0H2V1H1ZM4 0H5V1H4ZM7 0H8V1H7ZM2 1H3V2H2ZM6 1H7V2H6Z" fill="#4A9A4F"/><path d="M0 2H8V8H0Z" fill="#8B5A2B"/><path d="M1 2H2V3H1ZM3 2H4V3H3ZM6 2H7V3H6Z" fill="#5DBB63"/><path d="M2 3H3V4H2ZM6 3H7V4H6ZM1 4H2V5H1ZM4 4H5V5H4ZM3 5H4V6H3ZM6 5H7V6H6ZM0 6H1V7H0ZM5 6H6V7H5ZM2 7H3V8H2ZM7 7H8V8H7Z" fill="#6E4520"/></svg>',
+      accent: '#5DBB63',
+
+      groups: [
+        {
+          label: 'Spring League · Starts Feb 1',
+          accent: '#5DBB63',
+          links: [
+            { text: 'Overview',    href: '/minecraft/index.html' },
+            { text: 'Schedule',    href: '/minecraft/schedule.html' },
+            { text: 'Standings',   href: '/minecraft/standings.html' },
+            { text: 'Finals',      href: '/minecraft/finals.html' }
+          ]
+        },
+        {
+          label: 'Players & Coaches',
+          accent: '#5DBB63',
+          links: [
+            { text: 'Rules',       href: '/minecraft/rules.html' },
+            { text: 'How to Play', href: '/minecraft/how-to-play.html' },
+            { text: 'How to Host', href: '/minecraft/how-to-host.html' },
+            { text: 'Strategy',    href: '/minecraft/strategy.html' }
+          ]
+        }
+      ]
     }
   ];
 
