@@ -1,0 +1,56 @@
+/* Smash section look: the versus screen.
+   Loaded last on the Smash pages people browse (not the printed score sheet).
+   Red vs blue, speed lines, the four player colours, heavy slanted type.
+   Shapes and colours only, no game artwork. */
+:root{--p1:#FF4D4D;--p2:#3D9BFF;--p3:#FFC93D;--p4:#3DDC84;}
+
+/* ---- Header: red vs blue split with speed lines, player-colour strip ---- */
+header[role=banner]{position:relative;border-bottom:0!important;background:
+  repeating-conic-gradient(from 0deg at 72% 40%,rgba(255,255,255,.05) 0 2deg,transparent 2deg 9deg),
+  linear-gradient(118deg,rgba(255,77,77,.30) 0 46%,#0a0b12 46% 47%,rgba(61,155,255,.30) 47%),#11131c!important;}
+header[role=banner]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;z-index:21;pointer-events:none;
+  background:linear-gradient(90deg,var(--p1) 0 25%,var(--p2) 25% 50%,var(--p3) 50% 75%,var(--p4) 75%);}
+header[role=banner]>div[aria-hidden]{display:none!important;}
+header[role=banner] h1{font-family:'Anton','Rajdhani',sans-serif!important;font-weight:400!important;font-style:normal!important;letter-spacing:.01em;
+  transform:skewX(-8deg);transform-origin:left bottom;text-shadow:4px 4px 0 #000,7px 7px 0 rgba(255,77,77,.65);}
+header[role=banner] h1 span{background:none!important;color:var(--p3)!important;-webkit-text-fill-color:var(--p3);}
+header[role=banner] .clip-slant{background:#fff!important;color:#000!important;transform:skewX(-12deg);}
+
+/* Settings chips (header and quick-reference strip): slanted, player colours */
+header[role=banner] span.rounded-full,.fact{border-radius:0!important;transform:skewX(-12deg);border:0!important;color:#fff!important;}
+header[role=banner] span.rounded-full:nth-child(4n+1),.fact:nth-child(4n+1){background:rgba(255,77,77,.22)!important;box-shadow:inset 4px 0 0 var(--p1);}
+header[role=banner] span.rounded-full:nth-child(4n+2),.fact:nth-child(4n+2){background:rgba(61,155,255,.22)!important;box-shadow:inset 4px 0 0 var(--p2);}
+header[role=banner] span.rounded-full:nth-child(4n+3),.fact:nth-child(4n+3){background:rgba(255,201,61,.18)!important;box-shadow:inset 4px 0 0 var(--p3);}
+header[role=banner] span.rounded-full:nth-child(4n+4),.fact:nth-child(4n+4){background:rgba(61,220,132,.18)!important;box-shadow:inset 4px 0 0 var(--p4);}
+
+/* Headings */
+main h2{font-family:'Anton','Rajdhani',sans-serif!important;font-weight:400!important;letter-spacing:.04em!important;}
+
+/* Division picker: player-slot cards, P1 red and P2 blue */
+#division-links a{border-radius:0!important;border:0!important;background:linear-gradient(135deg,#181b27,#12141d)!important;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);}
+#division-links a:nth-child(odd){box-shadow:inset 8px 0 0 var(--p1);}
+#division-links a:nth-child(even){box-shadow:inset 8px 0 0 var(--p2);}
+#division-links a p:first-child{font-family:'Anton','Rajdhani',sans-serif!important;font-weight:400!important;font-style:normal!important;letter-spacing:.03em;}
+
+/* Rule cards: player-slot panels with a numbered badge */
+.rule-card{border-radius:0!important;border:0!important;background:linear-gradient(135deg,#181b27,#12141d)!important;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);box-shadow:inset 6px 0 0 var(--accent,var(--p3));}
+.rule-card:nth-of-type(4n+1){--accent:var(--p1);} .rule-card:nth-of-type(4n+2){--accent:var(--p2);}
+.rule-card:nth-of-type(4n+3){--accent:var(--p3);} .rule-card:nth-of-type(4n+4){--accent:var(--p4);}
+.rule-num{font-family:'Anton','Rajdhani',sans-serif!important;font-style:normal!important;opacity:1!important;color:#000!important;background:var(--accent);
+  min-width:2.2rem;height:2.2rem;display:inline-flex!important;align-items:center;justify-content:center;font-size:1.25rem!important;transform:skewX(-10deg);}
+.rule-card h2{font-size:1.3rem!important;letter-spacing:.06em!important;}
+.rule-head{align-items:center!important;border-bottom:2px solid rgba(255,255,255,.08)!important;}
+.rule-card li::before{content:'\25C6'!important;font-size:.6rem!important;top:.35em!important;}
+
+@media (max-width:640px){header[role=banner] h1{font-size:clamp(2.2rem,11vw,3.5rem)!important;}}
+@media print{
+  header[role=banner]{background:none!important;}
+  header[role=banner]::after{display:none!important;}
+  header[role=banner] h1{text-shadow:none!important;transform:none!important;color:#000!important;}
+  header[role=banner] h1 span{color:#000!important;-webkit-text-fill-color:#000;}
+  .rule-card{clip-path:none!important;box-shadow:none!important;background:#fff!important;}
+  .rule-num{background:none!important;transform:none!important;}
+  .fact,header[role=banner] span.rounded-full{transform:none!important;box-shadow:none!important;background:none!important;color:#000!important;}
+}

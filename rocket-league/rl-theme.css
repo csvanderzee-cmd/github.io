@@ -1,0 +1,57 @@
+/* Rocket League section look: the arena.
+   Loaded last on every Rocket League page (not the bracket display screens or the
+   printed coach sheet). Orange vs blue, the pitch in the header, angled HUD panels.
+   Uses shapes and colours only, no game artwork. */
+:root{--rl-orange:#FF8A1F;--rl-blue:#2E9BFF;}
+
+/* ---- Header: the pitch, orange half and blue half, centre line and circle ---- */
+header[role=banner],header.hero{position:relative;border-bottom:0!important;background:
+  radial-gradient(ellipse 45% 90% at 0% 50%,rgba(255,138,31,.28),transparent 70%),
+  radial-gradient(ellipse 45% 90% at 100% 50%,rgba(46,155,255,.30),transparent 70%),
+  radial-gradient(circle at 50% 50%,transparent 118px,rgba(255,255,255,.14) 119px,rgba(255,255,255,.14) 121px,transparent 122px),
+  linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.14) calc(50% - 1px),rgba(255,255,255,.14) calc(50% + 1px),transparent calc(50% + 1px)),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 80px,transparent 80px 160px),
+  #0a1222!important;}
+header[role=banner]::after,header.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;z-index:11;pointer-events:none;
+  background:linear-gradient(90deg,var(--rl-orange) 0 49.6%,#fff 49.6% 50.4%,var(--rl-blue) 50.4%);
+  box-shadow:0 0 18px rgba(46,155,255,.45),0 0 18px rgba(255,138,31,.35);}
+header.hero::before,
+header[role=banner]>div[aria-hidden],
+.hero-bg-img,.hero-gradient,.hero-gradient-side,.hero-bg,.hero-grad,.hero-side{display:none!important;}
+
+/* Titles: techy italic, orange to blue */
+header[role=banner] h1,header.hero h1{font-family:'Chakra Petch','Rajdhani',sans-serif!important;font-weight:700!important;font-style:italic!important;letter-spacing:.01em!important;}
+header.hero h1{background-image:linear-gradient(90deg,var(--rl-orange),#fff 50%,var(--rl-blue))!important;-webkit-background-clip:text!important;background-clip:text!important;}
+header[role=banner] h1 span.bg-clip-text{background-image:linear-gradient(90deg,var(--rl-orange),#fff 50%,var(--rl-blue))!important;}
+header[role=banner] .clip-slant{background:linear-gradient(90deg,var(--rl-orange),#ffb066)!important;}
+header[role=banner] p,.hero-subtitle,.hero-sub{font-family:'Chakra Petch','Rajdhani',sans-serif!important;}
+.hero-badge{border-left-color:var(--rl-orange)!important;font-family:'Chakra Petch','Rajdhani',sans-serif!important;font-style:italic;}
+
+/* Section headings */
+main h2,.section-heading,.week-title,.div-title{font-family:'Chakra Petch','Rajdhani',sans-serif!important;font-style:italic;letter-spacing:.02em!important;}
+main h2.border-b{border-bottom:0!important;}
+main h2.border-b::after{content:"";display:block;margin-top:.9rem;height:4px;width:180px;background:linear-gradient(90deg,var(--rl-orange),var(--rl-blue));transform:skewX(-30deg);}
+
+/* Rules sidebar: links lean forward like boost pads */
+aside .nav-link{font-family:'Chakra Petch','Rajdhani',sans-serif!important;transform:skewX(-10deg);border-left:3px solid transparent;}
+aside .nav-link>*{transform:skewX(10deg);}
+aside .nav-link:hover,aside .nav-link.active{background:linear-gradient(90deg,rgba(255,138,31,.18),rgba(46,155,255,.08))!important;border-left-color:var(--rl-orange);color:#fff!important;}
+
+/* Panels: angled HUD corners (content panels only, never tables or menus) */
+.glass-panel,main .bg-esports-card,.div-card{border-radius:0!important;background:linear-gradient(160deg,#162036,#0f1626)!important;
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
+  border:0!important;box-shadow:inset 0 0 0 1px rgba(46,155,255,.25)!important;position:relative;}
+.glass-panel::before,main .bg-esports-card::before{content:"";position:absolute;left:0;top:0;width:38%;height:3px;background:linear-gradient(90deg,var(--rl-orange),transparent);}
+
+@media (max-width:640px){
+  header[role=banner] h1{font-size:clamp(2.4rem,11.5vw,3.75rem)!important;line-height:.9!important;}
+  header[role=banner],header.hero{background-size:auto!important;}
+}
+@media print{
+  header[role=banner],header.hero{background:none!important;}
+  header[role=banner]::after,header.hero::after{display:none!important;}
+  header.hero h1{background:none!important;-webkit-text-fill-color:#000!important;color:#000!important;}
+  .glass-panel,main .bg-esports-card,.div-card{clip-path:none!important;background:none!important;box-shadow:none!important;}
+  .glass-panel::before,main .bg-esports-card::before,main h2.border-b::after{display:none!important;}
+  aside .nav-link{transform:none!important;}
+}

@@ -126,6 +126,8 @@
     canvas{display:none;}
   }
 </style>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/rocket-league/rl-theme.css">
 </head>
 <body>
 
@@ -294,7 +296,7 @@ function initCountdown() {
   }
   function tick() {
     const d = target - new Date();
-    if (d <= 0) { el.innerHTML=`<div class="cd-done">🚀 It's Finals Day!</div>`; return; }
+    if (d <= 0) { el.innerHTML=`<div class="cd-done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 24" style="height:1.15em;width:auto;vertical-align:-0.22em" aria-hidden="true" focusable="false"><path d="M0.3 15.6 3.1 14.4 3.1 17.6Z" fill="#FFD166"/><g transform="translate(33.2 0) scale(-1 1)"><path d="M2 19 2.6 15 9 14.2 14.6 10.6H22L25.6 14 30.2 15 31.2 19Z" fill="#FF8A1F"/><path d="M15.4 11.8H21.4L23.6 14.2H12.4Z" fill="#2E9BFF"/><path d="M2.4 17.4H31" stroke="#c2600c" stroke-width="1.1"/><circle cx="8.6" cy="19" r="3.5" fill="#15171c"/><circle cx="8.6" cy="19" r="1.4" fill="#9aa0a6"/><circle cx="24.8" cy="19" r="3.5" fill="#15171c"/><circle cx="24.8" cy="19" r="1.4" fill="#9aa0a6"/></g><circle cx="30.6" cy="6.4" r="5.6" fill="#f4f4f4"/><path d="M30.60 4.10 32.79 5.69 31.95 8.26 29.25 8.26 28.41 5.69Z" fill="#15171c"/><path d="M30.60 4.10 L30.60 0.80" stroke="#15171c" stroke-width=".8"/><path d="M32.79 5.69 L35.93 4.67" stroke="#15171c" stroke-width=".8"/><path d="M31.95 8.26 L33.89 10.93" stroke="#15171c" stroke-width=".8"/><path d="M29.25 8.26 L27.31 10.93" stroke="#15171c" stroke-width=".8"/><path d="M28.41 5.69 L25.27 4.67" stroke="#15171c" stroke-width=".8"/><circle cx="30.6" cy="6.4" r="5.6" fill="none" stroke="#15171c" stroke-width=".7"/></svg> It's Finals Day!</div>`; return; }
     const dd=Math.floor(d/864e5), hh=Math.floor(d%864e5/36e5), mm=Math.floor(d%36e5/6e4), ss=Math.floor(d%6e4/1e3);
     el.innerHTML=`<div class="countdown-wrap">${[['Days',dd],['Hours',hh],['Mins',mm],['Secs',ss]].map(([l,v])=>`<div class="cd-unit"><span class="cd-num">${String(v).padStart(2,'0')}</span><span class="cd-lbl">${l}</span></div>`).join('')}</div>`;
   }
