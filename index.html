@@ -186,6 +186,11 @@
 
         /* The "up next" card. Minecraft keeps the pixel look it was built with. */
         .teaser-glow { background: rgba(93,187,99,.15); }
+        /* The teaser's link stretches over the whole card, so the card is one big target. */
+        .teaser-link { position: absolute; inset: 0; border-radius: 1.5rem; z-index: 2; }
+        .teaser-link:focus-visible { outline: 3px solid #FDB913; outline-offset: 4px; }
+        .teaser-card:has(.teaser-link:not([hidden])) { cursor: pointer; }
+        .teaser-card:has(.teaser-link:not([hidden])):hover { border-color: rgba(255,255,255,.45); }
         .teaser-badge { color: #86E08B; border: 1px solid rgba(93,187,99,.5); background: rgba(93,187,99,.1); }
         .tease-flag { display: inline-block; width: 22px; height: 12px; background: repeating-conic-gradient(#f4f4f4 0 25%, #15171c 0 50%) 0 0 / 8px 8px; border-radius: 1px; }
         .teaser-card .only-mk { display: none; }
@@ -383,8 +388,9 @@
                 <div id="hero-teaser" class="hidden lg:flex justify-center lg:justify-end relative">
                     <div id="teaser-glow" aria-hidden="true" class="teaser-glow absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] blur-[80px] rounded-full -z-10"></div>
                     <div id="teaser-card" data-theme="mystery" class="teaser-card animate-float relative w-full max-w-md bg-esports-dark/80 backdrop-blur-xl border border-white/20 rounded-3xl p-7 shadow-2xl transform -rotate-1 hover:rotate-0 transition-all duration-500">
-                        <!-- Next-season teaser. It only hints: the season is not
-                             announced yet, so no name and no link to its pages. -->
+                        <!-- Next-season teaser. Before an event is announced it only
+                             hints (no name, no link); once it has pages, the whole
+                             card links to them (#teaser-link). -->
                         <div class="flex items-center gap-2 mb-5 pb-3 border-b border-white/20">
                             <span id="teaser-icon" class="inline-flex text-xl" aria-hidden="true"><svg viewBox="0 0 9 9" class="w-5 h-5" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1" height="1" fill="#9FD8E0"/><rect x="4" y="0" width="1" height="1" fill="#9FD8E0"/><rect x="5" y="0" width="1" height="1" fill="#9FD8E0"/><rect x="6" y="0" width="1" height="1" fill="#9FD8E0"/><rect x="2" y="1" width="1" height="1" fill="#9FD8E0"/><rect x="4" y="1" width="1" height="1" fill="#6FB7C2"/><rect x="5" y="1" width="1" height="1" fill="#6FB7C2"/><rect x="6" y="1" width="1" height="1" fill="#9FD8E0"/><rect x="7" y="1" width="1" height="1" fill="#9FD8E0"/><rect x="6" y="2" width="1" height="1" fill="#6FB7C2"/><rect x="7" y="2" width="1" height="1" fill="#9FD8E0"/><rect x="8" y="2" width="1" height="1" fill="#9FD8E0"/><rect x="5" y="3" width="1" height="1" fill="#A0703C"/><rect x="7" y="3" width="1" height="1" fill="#6FB7C2"/><rect x="8" y="3" width="1" height="1" fill="#9FD8E0"/><rect x="4" y="4" width="1" height="1" fill="#A0703C"/><rect x="7" y="4" width="1" height="1" fill="#6FB7C2"/><rect x="8" y="4" width="1" height="1" fill="#9FD8E0"/><rect x="3" y="5" width="1" height="1" fill="#A0703C"/><rect x="8" y="5" width="1" height="1" fill="#9FD8E0"/><rect x="2" y="6" width="1" height="1" fill="#A0703C"/><rect x="7" y="6" width="1" height="1" fill="#9FD8E0"/><rect x="1" y="7" width="1" height="1" fill="#A0703C"/><rect x="0" y="8" width="1" height="1" fill="#A0703C"/></svg></span>
                             <span id="teaser-label" class="text-white font-display font-bold uppercase tracking-widest text-sm">Next Season</span>
@@ -408,6 +414,8 @@
                                 <span class="tease-flag only-mk" aria-hidden="true"></span>
                             </div>
                         </div>
+                        <!-- Covers the whole card once the event has its own pages. -->
+                        <a id="teaser-link" href="#" class="teaser-link" hidden></a>
                     </div>
                 </div>
             </div>
@@ -1297,7 +1305,15 @@
       setText('teaser-line2', nx.kind === 'league'
         ? 'Spring league starts ' + fmt(s, LONG) + '.'
         : 'One day of racing: ' + fmt(s, LONG) + '.');
-      setText('teaser-foot', nx.href ? 'Details are up' : 'Details drop soon');
+      setText('teaser-foot', nx.href ? 'Details are up \u2192' : 'Details drop soon');
+      var tl = document.getElementById('teaser-link');
+      if (tl) {
+        tl.hidden = !nx.href;
+        if (nx.href) {
+          tl.setAttribute('href', nx.href);
+          tl.setAttribute('aria-label', nx.name + (nx.kind === 'league' ? ' League' : '') + ': details');
+        }
+      }
     }
 
     /* The hero for any event other than Rocket League. */
